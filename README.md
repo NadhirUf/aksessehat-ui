@@ -56,3 +56,65 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# AksesSehat Web
+
+Website untuk membantu penyandang disabilitas berkomunikasi lebih baik dengan petugas rumah sakit, agar tidak terjadi miskomunikasi. Pasien tidak punya akun sendiri; yang login adalah pendamping dan petugas RS.
+
+> Semua data di repo ini fiktif. Jangan memasukkan data pasien atau rumah sakit yang nyata.
+
+## Kebutuhan
+
+- Laravel Herd (PHP 8.5)
+- DBngin (MySQL)
+- Node.js dan npm
+- Composer
+- Git dan GitHub Desktop
+- VS Code
+
+## Cara menjalankan
+
+1. Clone repo ke folder `~/Herd` (supaya otomatis muncul sebagai `aksessehat-web.test`).
+2. Di DBngin, nyalakan server MySQL, lalu buat database kosong bernama `aksessehat`.
+3. Di folder proyek, jalankan:
+
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+```
+
+4. Buka http://aksessehat-web.test/login
+
+Akun contoh (hanya untuk lokal, password `password`):
+
+| Peran | Email |
+|---|---|
+| Admin | admin@aksessehat.test |
+| Petugas RS | petugas@aksessehat.test |
+| Pendamping | pendamping@aksessehat.test |
+
+## Aturan kerja tim
+
+- Jangan commit langsung ke `main`. Buat branch: `fitur/nama-singkat` atau `latihan/namamu`.
+- Satu branch untuk satu tugas, lalu buka Pull Request ke `main`. Lead meninjau sebelum digabung.
+- Sebelum push, jalankan `php artisan test`. Kalau ada yang gagal, jangan push dulu.
+- Jangan pernah commit file `.env`.
+- Jangan force push.
+- Email Git harus sama dengan email di akun GitHub.
+- Jangan ubah file migrasi yang sudah ada. Untuk perubahan tabel, buat migrasi baru.
+
+## Pembagian tugas
+
+| Anggota | Bagian |
+|---|---|
+| Anggota 1 (Nadhir) | Fondasi, autentikasi, admin, API |
+| Anggota 2 (Athi)   | Sisi petugas rumah sakit |
+| Anggota 3 (Yoda)   | Sisi pendamping/pasien dan rumah sakit terdekat |
+
+## Tabel utama
+
+`hospitals`, `hospital_facilities`, `patients`, `caregiver_links`, `communication_profiles`, `visits`, `service_requests`, `phrase_templates`, `messages`.
