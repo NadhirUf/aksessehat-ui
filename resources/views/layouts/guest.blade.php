@@ -7,6 +7,8 @@
 
         <title>{{ isset($title) ? $title . ' — AksesSehat' : 'AksesSehat' }}</title>
 
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -16,10 +18,9 @@
     </head>
     <body class="font-sans text-lg text-slate-900 bg-[#f6f7f5] antialiased">
         <main class="min-h-screen flex flex-col sm:justify-center items-center px-4 py-8">
-            <div class="mb-6">
-                <a href="/" class="inline-flex items-center gap-3 rounded-lg px-3 py-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600">
-                    <x-application-logo class="w-10 h-10 text-teal-700" />
-                    <span class="text-2xl font-semibold text-slate-900">AksesSehat</span>
+            <div class="mb-6 flex justify-center">
+                <a href="/" class="inline-flex items-center justify-center min-h-[48px] rounded-lg px-3 py-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+                    <x-application-logo class="h-16 sm:h-20 w-auto" />
                 </a>
             </div>
 

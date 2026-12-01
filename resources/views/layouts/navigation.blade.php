@@ -6,10 +6,9 @@
                 <div class="shrink-0 flex items-center">
                     <a
                         href="{{ route(Auth::user()->dashboardRoute()) }}"
-                        class="inline-flex items-center gap-2.5 min-h-[48px] px-2 -ms-2 rounded-lg text-slate-900 hover:text-teal-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 transition-colors duration-150"
+                        class="inline-flex items-center min-h-[48px] px-2 -ms-2 rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
                     >
-                        <x-application-logo class="block h-8 w-8 text-teal-700" />
-                        <span class="text-xl font-semibold tracking-tight">AksesSehat</span>
+                        <x-application-logo class="block h-9 sm:h-11 w-auto" />
                     </a>
                 </div>
 
