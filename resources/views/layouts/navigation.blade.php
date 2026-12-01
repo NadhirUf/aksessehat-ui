@@ -8,7 +8,7 @@
                         href="{{ route(Auth::user()->dashboardRoute()) }}"
                         class="inline-flex items-center min-h-[48px] px-2 -ms-2 rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
                     >
-                        <x-application-logo class="block h-9 sm:h-11 w-auto" />
+                        <x-application-logo variant="nav" class="block h-10 md:h-11 w-auto" />
                     </a>
                 </div>
 
