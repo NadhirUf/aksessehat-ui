@@ -1,77 +1,92 @@
 <x-app-layout>
+    <x-slot name="title">Daftar Akun Petugas</x-slot>
+
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <h1 class="text-2xl font-bold text-gray-900 leading-tight">
+            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 leading-tight">
                 Daftar Akun Petugas
             </h1>
-            <a href="{{ route('admin.petugas.create') }}"
-               class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-gray-900 text-white text-base font-bold rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-400">
+            <a
+                href="{{ route('admin.petugas.create') }}"
+                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-teal-700 text-white text-base sm:text-lg font-semibold rounded-lg hover:bg-teal-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
+            >
                 + Tambah Petugas
             </a>
         </div>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             @if (session('status'))
-                <div class="bg-emerald-50 border-2 border-emerald-800 text-emerald-950 rounded-lg p-4 text-lg font-semibold">
-                    {{ session('status') }}
-                </div>
+                <x-alert-banner type="status" :message="session('status')" />
             @endif
 
             @if (session('error'))
-                <div class="bg-red-50 border-2 border-red-800 text-red-950 rounded-lg p-4 text-lg font-semibold">
-                    {{ session('error') }}
-                </div>
+                <x-alert-banner type="error" :message="session('error')" />
             @endif
 
             @if ($staffList->isEmpty())
-                <div class="bg-white border-2 border-gray-900 rounded-lg p-6 text-center space-y-4">
-                    <p class="text-xl font-semibold text-gray-900">
+                <section class="bg-white border border-slate-300 rounded-xl p-6 text-center shadow-sm space-y-4">
+                    <p class="text-xl font-semibold text-slate-900">
                         Belum ada akun petugas rumah sakit.
                     </p>
                     <div>
-                        <a href="{{ route('admin.petugas.create') }}"
-                           class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-gray-900 text-white text-lg font-bold rounded-lg hover:bg-gray-800">
+                        <a
+                            href="{{ route('admin.petugas.create') }}"
+                            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-teal-700 text-white text-lg font-semibold rounded-lg hover:bg-teal-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
+                        >
                             + Tambah Petugas Pertama
                         </a>
                     </div>
-                </div>
+                </section>
             @else
-                <div class="space-y-4">
-                    @foreach ($staffList as $staff)
-                        <div class="bg-white border-2 border-gray-900 rounded-lg p-5 shadow-sm space-y-4">
-                            <div>
-                                <h2 class="text-xl font-bold text-gray-900">
-                                    {{ $staff->name }}
-                                </h2>
-                                <p class="mt-1 text-base text-gray-900">
-                                    <span class="font-bold">Email:</span> {{ $staff->email }}
-                                </p>
-                                <p class="mt-1 text-base text-gray-900">
-                                    <span class="font-bold">Rumah Sakit:</span>
-                                    {{ $staff->hospital?->name ?? 'Belum dipilih' }}
-                                </p>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                                <a href="{{ route('admin.petugas.edit', $staff) }}"
-                                   class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-gray-900 text-white text-base font-bold rounded-lg hover:bg-gray-800">
-                                    Ubah Data
-                                </a>
-                                <form method="POST" action="{{ route('admin.petugas.destroy', $staff) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus akun petugas ini?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-white border-2 border-red-800 text-red-900 text-base font-bold rounded-lg hover:bg-red-50">
-                                        Hapus
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+                <section class="bg-white border border-slate-300 rounded-xl shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-300 text-left">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3.5 text-base font-semibold text-slate-900">Nama Petugas</th>
+                                    <th scope="col" class="px-4 py-3.5 text-base font-semibold text-slate-900">Email</th>
+                                    <th scope="col" class="px-4 py-3.5 text-base font-semibold text-slate-900">Rumah Sakit</th>
+                                    <th scope="col" class="px-4 py-3.5 text-base font-semibold text-slate-900 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                @foreach ($staffList as $staff)
+                                    <tr class="align-middle hover:bg-slate-50">
+                                        <td class="px-4 py-4 text-lg font-semibold text-slate-900 whitespace-nowrap">
+                                            {{ $staff->name }}
+                                        </td>
+                                        <td class="px-4 py-4 text-base text-slate-800 whitespace-nowrap">
+                                            {{ $staff->email }}
+                                        </td>
+                                        <td class="px-4 py-4 text-base text-slate-900 min-w-[200px]">
+                                            {{ $staff->hospital?->name ?? 'Belum dipilih' }}
+                                        </td>
+                                        <td class="px-4 py-4 whitespace-nowrap">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <a
+                                                    href="{{ route('admin.petugas.edit', $staff) }}"
+                                                    class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-white border-2 border-slate-700 text-slate-900 text-base font-semibold rounded-lg hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
+                                                >
+                                                    Ubah Data
+                                                </a>
+                                                <form method="POST" action="{{ route('admin.petugas.destroy', $staff) }}"
+                                                      onsubmit="return confirm('Yakin ingin menghapus akun petugas ini?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <x-danger-button class="min-h-[44px] px-4 py-2 text-base">
+                                                        Hapus
+                                                    </x-danger-button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             @endif
         </div>
     </div>

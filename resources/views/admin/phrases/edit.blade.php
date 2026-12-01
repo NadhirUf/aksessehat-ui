@@ -1,13 +1,15 @@
 <x-app-layout>
+    <x-slot name="title">Ubah Frasa Cepat</x-slot>
+
     <x-slot name="header">
-        <h1 class="text-2xl font-bold text-gray-900 leading-tight">
+        <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 leading-tight">
             Ubah Frasa Cepat
         </h1>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white border-2 border-gray-900 rounded-lg p-6 shadow-sm">
+            <section class="bg-white border border-slate-300 rounded-xl p-6 shadow-sm">
                 <form method="POST" action="{{ route('admin.frasa.update', $phrase) }}">
                     @csrf
                     @method('PUT')
@@ -18,7 +20,7 @@
                         'cancelUrl' => route('admin.frasa.index'),
                     ])
                 </form>
-            </div>
+            </section>
         </div>
     </div>
 </x-app-layout>

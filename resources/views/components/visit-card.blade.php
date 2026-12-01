@@ -3,7 +3,9 @@
     'showUrl',
     'editUrl' => null,
     'showPatient' => true,
+    'showHospital' => true,
     'showLabel' => 'Lihat Detail',
+    'requestSummary' => null,
 ])
 
 <article class="bg-white border border-slate-300 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
@@ -14,7 +16,11 @@
                     {{ $visit->patient->name }}
                 </h2>
                 <p class="text-lg font-medium text-slate-800">
-                    {{ $visit->hospital->name }} — {{ $visit->department ?: '-' }}
+                    @if ($showHospital)
+                        {{ $visit->hospital->name }} — {{ $visit->department ?: '-' }}
+                    @else
+                        Poli / Layanan: {{ $visit->department ?: '-' }}
+                    @endif
                 </p>
             @else
                 <h2 class="text-xl font-semibold text-slate-900">
@@ -33,8 +39,8 @@
         <x-status-badge :status="$visit->status" :label="$visit->statusLabel()" />
     </div>
 
-    <p class="text-base text-slate-700 tabular-nums">
-        Permintaan layanan: {{ $visit->serviceRequests->count() }}
+    <p class="text-lg text-slate-800 font-medium tabular-nums">
+        {{ $requestSummary ?? 'Permintaan layanan: ' . $visit->serviceRequests->count() }}
     </p>
 
     <div class="flex flex-col sm:flex-row gap-3 pt-1">
