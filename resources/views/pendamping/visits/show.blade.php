@@ -164,6 +164,94 @@
                     </form>
                 @endif
             </div>
+
+            <!-- Percakapan & Frasa Cepat -->
+            <div class="bg-white border-2 border-gray-900 rounded-lg p-6 shadow-sm space-y-6">
+                <h2 class="text-xl font-bold text-gray-900">
+                    Percakapan dengan Petugas
+                </h2>
+
+                @if ($visit->messages->isEmpty())
+                    <p class="text-lg text-gray-800">
+                        Belum ada pesan untuk kunjungan ini.
+                    </p>
+                @else
+                    <div class="space-y-3">
+                        @foreach ($visit->messages as $message)
+                            @php
+                                $senderLabel = match (true) {
+                                    $message->user_id === Auth::id() => 'Anda',
+                                    $message->user->role === 'petugas' => 'Petugas',
+                                    default => ucfirst($message->user->role),
+                                };
+                            @endphp
+                            <div class="border-2 border-gray-800 rounded-lg p-4 bg-gray-50 space-y-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-gray-900">
+                                    <span>
+                                        {{ $senderLabel }} — {{ $message->user->name }}
+                                    </span>
+                                    <span>
+                                        {{ $message->created_at->format('d-m-Y H:i') }}
+                                    </span>
+                                </div>
+                                <p class="text-xl font-semibold text-gray-900 whitespace-pre-line">
+                                    {{ $message->body }}
+                                </p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if ($visit->canBeModifiedByCaregiver())
+                    <form method="POST" action="{{ route('pendamping.kunjungan.pesan.store', $visit) }}" class="space-y-5">
+                        @csrf
+
+                        @if ($phraseTemplates->isNotEmpty())
+                            <div class="space-y-3">
+                                <p class="text-lg font-bold text-gray-900">
+                                    Pilih Frasa Cepat (Langsung Kirim)
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    @foreach ($phraseTemplates as $phrase)
+                                        <button
+                                            type="submit"
+                                            name="phrase_template_id"
+                                            value="{{ $phrase->id }}"
+                                            formnovalidate
+                                            class="text-left min-h-[52px] px-4 py-3 bg-white border-2 border-gray-900 rounded-lg text-base font-bold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-400"
+                                        >
+                                            {{ $phrase->text }}
+                                        </button>
+                                    @endforeach
+                                </div>
+                                <x-input-error :messages="$errors->get('phrase_template_id')" class="mt-2 text-base font-semibold" />
+                            </div>
+                        @endif
+
+                        <div>
+                            <x-input-label for="body" value="Atau Tulis Pesan Sendiri" class="text-lg font-bold text-gray-900" />
+                            <textarea
+                                id="body"
+                                name="body"
+                                rows="3"
+                                class="mt-2 block w-full text-lg py-3 px-4 border-2 border-gray-800 rounded-md shadow-sm text-gray-900 focus:border-gray-900 focus:ring-gray-900"
+                                placeholder="Tulis pesan singkat dan jelas untuk petugas rumah sakit..."
+                            >{{ old('body') }}</textarea>
+                            <x-input-error :messages="$errors->get('body')" class="mt-2 text-base font-semibold" />
+                        </div>
+
+                        <x-primary-button class="w-full sm:w-auto justify-center min-h-[52px] px-6 py-3 text-base font-bold normal-case tracking-normal bg-gray-900 hover:bg-gray-800">
+                            Kirim Pesan
+                        </x-primary-button>
+                    </form>
+                @else
+                    <div class="border-2 border-gray-400 bg-gray-100 rounded-lg p-4">
+                        <p class="text-base font-bold text-gray-900">
+                            Pesan tidak dapat dikirim karena kunjungan sudah selesai atau dibatalkan.
+                        </p>
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
 </x-app-layout>

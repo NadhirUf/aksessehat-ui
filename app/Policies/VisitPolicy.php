@@ -34,6 +34,12 @@ class VisitPolicy
             && $visit->canBeModifiedByCaregiver();
     }
 
+    public function sendMessage(User $user, Visit $visit): bool
+    {
+        return $this->isLinkedCaregiver($user, $visit)
+            && $visit->canBeModifiedByCaregiver();
+    }
+
     private function isLinkedCaregiver(User $user, Visit $visit): bool
     {
         return $user->role === 'pendamping'

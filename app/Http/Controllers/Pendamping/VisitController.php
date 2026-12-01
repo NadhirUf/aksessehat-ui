@@ -7,6 +7,7 @@ use App\Http\Requests\Pendamping\StoreVisitRequest;
 use App\Http\Requests\Pendamping\UpdateVisitRequest;
 use App\Http\Requests\Pendamping\VisitRequest;
 use App\Models\Hospital;
+use App\Models\PhraseTemplate;
 use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Http\RedirectResponse;
@@ -61,9 +62,16 @@ class VisitController extends Controller
             'patient',
             'hospital',
             'serviceRequests' => fn ($query) => $query->with('handler')->latest(),
+            'messages' => fn ($query) => $query->with('user')->oldest('created_at')->orderBy('id'),
         ]);
 
-        return view('pendamping.visits.show', compact('visit'));
+        $phraseTemplates = PhraseTemplate::query()
+            ->where('is_active', true)
+            ->orderBy('category')
+            ->orderBy('id')
+            ->get();
+
+        return view('pendamping.visits.show', compact('visit', 'phraseTemplates'));
     }
 
     public function edit(Request $request, Visit $visit): View

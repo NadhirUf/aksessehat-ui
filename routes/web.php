@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Pendamping\MessageController as PendampingMessageController;
 use App\Http\Controllers\Pendamping\PatientController;
 use App\Http\Controllers\Pendamping\ServiceRequestController;
 use App\Http\Controllers\Pendamping\VisitController;
@@ -52,6 +53,9 @@ Route::middleware(['auth', 'role:pendamping'])->prefix('pendamping')->name('pend
         ->name('kunjungan.layanan.store');
     Route::patch('layanan/{serviceRequest}/batal', [ServiceRequestController::class, 'cancel'])
         ->name('layanan.cancel');
+
+    Route::post('kunjungan/{visit}/pesan', [PendampingMessageController::class, 'store'])
+        ->name('kunjungan.pesan.store');
 });
 
 Route::middleware('auth')->group(function () {
