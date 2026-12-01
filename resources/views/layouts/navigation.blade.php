@@ -1,5 +1,5 @@
 <nav x-data="{ open: false }" aria-label="Navigasi utama" class="bg-white border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between min-h-[68px] gap-4">
             <div class="flex items-stretch">
                 <!-- Logo -->
@@ -13,7 +13,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden sm:ms-8 sm:flex sm:items-stretch sm:gap-2">
+                <div class="hidden lg:ms-8 lg:flex lg:items-stretch lg:gap-2">
                     <x-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard', 'pasien.dashboard')">
                         Dashboard
                     </x-nav-link>
@@ -53,7 +53,7 @@
             </div>
 
             <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-4">
+            <div class="hidden lg:flex lg:items-center lg:ms-4">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button
@@ -87,7 +87,7 @@
             </div>
 
             <!-- Mobile Menu Button -->
-            <div class="flex items-center sm:hidden">
+            <div class="flex items-center lg:hidden">
                 <button
                     type="button"
                     @click="open = ! open"
@@ -106,7 +106,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div id="mobile-nav-menu" :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden border-t border-slate-200 bg-white">
+    <div id="mobile-nav-menu" :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden border-t border-slate-200 bg-white">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard', 'pasien.dashboard')">
                 Dashboard

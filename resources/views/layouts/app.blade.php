@@ -30,14 +30,14 @@
             <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white border-b border-slate-200">
-                    <div class="max-w-5xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
             <!-- Page Content -->
-            <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+            <main id="main-content" tabindex="-1" class="flex-1 w-full max-w-6xl mx-auto focus:outline-none">
                 {{ $slot }}
             </main>
         </div>
