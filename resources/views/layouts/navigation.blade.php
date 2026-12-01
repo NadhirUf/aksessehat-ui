@@ -15,6 +15,17 @@
                     <x-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
                         Dashboard
                     </x-nav-link>
+                    @if (Auth::user()->role === 'admin')
+                        <x-nav-link :href="route('admin.rumah-sakit.index')" :active="request()->routeIs('admin.rumah-sakit.*')">
+                            Rumah Sakit
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.petugas.index')" :active="request()->routeIs('admin.petugas.*')">
+                            Petugas
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.frasa.index')" :active="request()->routeIs('admin.frasa.*')">
+                            Frasa Cepat
+                        </x-nav-link>
+                    @endif
                     @if (Auth::user()->role === 'petugas')
                         <x-nav-link :href="route('petugas.kunjungan.index')" :active="request()->routeIs('petugas.kunjungan.*')">
                             Kunjungan
@@ -83,6 +94,17 @@
             <x-responsive-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
                 Dashboard
             </x-responsive-nav-link>
+            @if (Auth::user()->role === 'admin')
+                <x-responsive-nav-link :href="route('admin.rumah-sakit.index')" :active="request()->routeIs('admin.rumah-sakit.*')">
+                    Rumah Sakit
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.petugas.index')" :active="request()->routeIs('admin.petugas.*')">
+                    Petugas
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.frasa.index')" :active="request()->routeIs('admin.frasa.*')">
+                    Frasa Cepat
+                </x-responsive-nav-link>
+            @endif
             @if (Auth::user()->role === 'petugas')
                 <x-responsive-nav-link :href="route('petugas.kunjungan.index')" :active="request()->routeIs('petugas.kunjungan.*')">
                     Kunjungan

@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\HospitalController as AdminHospitalController;
+use App\Http\Controllers\Admin\PhraseTemplateController as AdminPhraseTemplateController;
+use App\Http\Controllers\Admin\StaffController as AdminStaffController;
 use App\Http\Controllers\Pendamping\MessageController as PendampingMessageController;
 use App\Http\Controllers\Pendamping\PatientController;
 use App\Http\Controllers\Pendamping\ServiceRequestController;
@@ -20,10 +24,20 @@ Route::get('/dashboard', function (Request $request) {
     return redirect()->route($request->user()->dashboardRoute());
 })->middleware(['auth'])->name('dashboard');
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
+
+    Route::resource('rumah-sakit', AdminHospitalController::class)
+        ->except(['show'])
+        ->parameters(['rumah-sakit' => 'hospital']);
+
+    Route::resource('petugas', AdminStaffController::class)
+        ->except(['show'])
+        ->parameters(['petugas' => 'petugas']);
+
+    Route::resource('frasa', AdminPhraseTemplateController::class)
+        ->except(['show'])
+        ->parameters(['frasa' => 'frasa']);
 });
 
 Route::middleware(['auth', 'role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
