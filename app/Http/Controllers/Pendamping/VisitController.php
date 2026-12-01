@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers\Pendamping;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Pendamping\StoreVisitRequest;
+use App\Http\Requests\Pendamping\UpdateVisitRequest;
+use App\Http\Requests\Pendamping\VisitRequest;
+use App\Models\Hospital;
+use App\Models\User;
+use App\Models\Visit;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class VisitController extends Controller
+{
+    public function index(Request $request): View
+    {
+        Gate::authorize('viewAny', Visit::class);
+
+        $visits = Visit::query()
+            ->whereHas('patient.caregivers', fn ($query) => $query->where('users.id', $request->user()->id))
+            ->with(['patient', 'hospital', 'serviceRequests'])
+            ->orderBy('scheduled_at')
+            ->get();
+
+        return view('pendamping.visits.index', compact('visits'));
+    }
+
+    public function create(Request $request): View
+    {
+        Gate::authorize('create', Visit::class);
+
+        return view('pendamping.visits.create', $this->formOptions($request->user()));
+    }
+
+    public function store(StoreVisitRequest $request): RedirectResponse
+    {
+        Gate::authorize('create', Visit::class);
+
+        $visit = new Visit($this->visitAttributes($request));
+        $visit->patient_id = $request->user()
+            ->patients()
+            ->findOrFail($request->validated('patient_id'))
+            ->id;
+        $visit->status = Visit::STATUS_TERJADWAL;
+        $visit->save();
+
+        return redirect()
+            ->route('pendamping.kunjungan.show', $visit)
+            ->with('status', 'Kunjungan berhasil dibuat.');
+    }
+
+    public function show(Visit $visit): View
+    {
+        Gate::authorize('view', $visit);
+
+        $visit->load([
+            'patient',
+            'hospital',
+            'serviceRequests' => fn ($query) => $query->with('handler')->latest(),
+        ]);
+
+        return view('pendamping.visits.show', compact('visit'));
+    }
+
+    public function edit(Request $request, Visit $visit): View
+    {
+        Gate::authorize('update', $visit);
+
+        return view('pendamping.visits.edit', array_merge(
+            ['visit' => $visit],
+            $this->formOptions($request->user())
+        ));
+    }
+
+    public function update(UpdateVisitRequest $request, Visit $visit): RedirectResponse
+    {
+        Gate::authorize('update', $visit);
+
+        $visit->fill($this->visitAttributes($request));
+        $visit->patient_id = $request->user()
+            ->patients()
+            ->findOrFail($request->validated('patient_id'))
+            ->id;
+        $visit->save();
+
+        return redirect()
+            ->route('pendamping.kunjungan.show', $visit)
+            ->with('status', 'Jadwal kunjungan berhasil diperbarui.');
+    }
+
+    public function cancel(Visit $visit): RedirectResponse
+    {
+        Gate::authorize('cancel', $visit);
+
+        $visit->status = Visit::STATUS_DIBATALKAN;
+        $visit->save();
+
+        return redirect()
+            ->route('pendamping.kunjungan.show', $visit)
+            ->with('status', 'Kunjungan berhasil dibatalkan.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formOptions(User $user): array
+    {
+        return [
+            'patients' => $user->patients()->orderBy('name')->get(),
+            'hospitals' => Hospital::query()->orderBy('name')->get(),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function visitAttributes(VisitRequest $request): array
+    {
+        return [
+            'hospital_id' => $request->validated('hospital_id'),
+            'department' => $request->validated('department'),
+            'scheduled_at' => $request->validated('scheduled_at'),
+            'notes' => $request->validated('notes'),
+        ];
+    }
+}

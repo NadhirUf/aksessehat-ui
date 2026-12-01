@@ -15,10 +15,14 @@
                     Anda masuk sebagai Pendamping Pasien.
                 </p>
 
-                <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                <div class="mt-6 flex flex-col sm:flex-row flex-wrap gap-4">
                     <a href="{{ route('pendamping.pasien.index') }}"
                        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-gray-900 text-white text-lg font-semibold rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-400">
                         Lihat Daftar Pasien
+                    </a>
+                    <a href="{{ route('pendamping.kunjungan.index') }}"
+                       class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-gray-900 text-white text-lg font-semibold rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-400">
+                        Kunjungan Saya
                     </a>
                     <a href="{{ route('pendamping.pasien.create') }}"
                        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-white border-2 border-gray-900 text-gray-900 text-lg font-semibold rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-400">

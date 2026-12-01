@@ -19,6 +19,9 @@
                         <x-nav-link :href="route('pendamping.pasien.index')" :active="request()->routeIs('pendamping.pasien.*')">
                             Pasien Saya
                         </x-nav-link>
+                        <x-nav-link :href="route('pendamping.kunjungan.index')" :active="request()->routeIs('pendamping.kunjungan.*')">
+                            Kunjungan Saya
+                        </x-nav-link>
                     @endif
                 </div>
             </div>
@@ -78,6 +81,9 @@
             @if (Auth::user()->role === 'pendamping')
                 <x-responsive-nav-link :href="route('pendamping.pasien.index')" :active="request()->routeIs('pendamping.pasien.*')">
                     Pasien Saya
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('pendamping.kunjungan.index')" :active="request()->routeIs('pendamping.kunjungan.*')">
+                    Kunjungan Saya
                 </x-responsive-nav-link>
             @endif
         </div>

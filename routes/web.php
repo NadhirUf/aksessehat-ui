@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Pendamping\PatientController;
+use App\Http\Controllers\Pendamping\ServiceRequestController;
+use App\Http\Controllers\Pendamping\VisitController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +34,17 @@ Route::middleware(['auth', 'role:pendamping'])->prefix('pendamping')->name('pend
 
     Route::resource('pasien', PatientController::class)
         ->parameters(['pasien' => 'patient']);
+
+    Route::resource('kunjungan', VisitController::class)
+        ->except(['destroy'])
+        ->parameters(['kunjungan' => 'visit']);
+    Route::patch('kunjungan/{visit}/batal', [VisitController::class, 'cancel'])
+        ->name('kunjungan.cancel');
+
+    Route::post('kunjungan/{visit}/layanan', [ServiceRequestController::class, 'store'])
+        ->name('kunjungan.layanan.store');
+    Route::patch('layanan/{serviceRequest}/batal', [ServiceRequestController::class, 'cancel'])
+        ->name('layanan.cancel');
 });
 
 Route::middleware('auth')->group(function () {
