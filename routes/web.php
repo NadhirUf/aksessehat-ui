@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Pendamping\PatientController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +25,13 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
     })->name('petugas.dashboard');
 });
 
-Route::middleware(['auth', 'role:pendamping'])->group(function () {
-    Route::get('/pendamping/dashboard', function () {
+Route::middleware(['auth', 'role:pendamping'])->prefix('pendamping')->name('pendamping.')->group(function () {
+    Route::get('/dashboard', function () {
         return view('pendamping.dashboard');
-    })->name('pendamping.dashboard');
+    })->name('dashboard');
+
+    Route::resource('pasien', PatientController::class)
+        ->parameters(['pasien' => 'patient']);
 });
 
 Route::middleware('auth')->group(function () {
