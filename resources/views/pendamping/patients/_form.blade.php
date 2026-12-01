@@ -8,144 +8,146 @@
 
 <div class="space-y-6">
     <div>
-        <x-input-label for="name" value="Nama Lengkap Pasien" class="text-lg font-bold text-gray-900" />
+        <x-input-label for="name" value="Nama Lengkap Pasien" class="font-semibold" />
         <x-text-input
             id="name"
             name="name"
             type="text"
-            class="mt-2 block w-full text-lg py-3 px-4 border-2 border-gray-800 text-gray-900"
+            class="mt-2 block w-full"
             :value="old('name', $patient?->name)"
             required
             autofocus
             placeholder="Contoh: Budi Santoso"
         />
-        <x-input-error :messages="$errors->get('name')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('name')" class="mt-2" />
     </div>
 
     <div>
-        <x-input-label for="birth_date" value="Tanggal Lahir (Opsional)" class="text-lg font-bold text-gray-900" />
+        <x-input-label for="birth_date" value="Tanggal Lahir (Opsional)" class="font-semibold" />
         <x-text-input
             id="birth_date"
             name="birth_date"
             type="date"
-            class="mt-2 block w-full text-lg py-3 px-4 border-2 border-gray-800 text-gray-900"
+            class="mt-2 block w-full tabular-nums"
             :value="old('birth_date', $patient?->birth_date?->format('Y-m-d'))"
         />
-        <x-input-error :messages="$errors->get('birth_date')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('birth_date')" class="mt-2" />
     </div>
 
-    <fieldset class="border-2 border-gray-800 rounded-lg p-4">
-        <legend class="px-2 text-lg font-bold text-gray-900">Jenis Disabilitas (Pilih satu atau lebih)</legend>
-        <div class="mt-2 grid grid-cols-1 gap-3">
+    <fieldset class="border-2 border-slate-400 rounded-xl p-4 sm:p-5 space-y-3">
+        <legend class="px-2 text-lg font-semibold text-slate-900">Jenis Disabilitas (Pilih satu atau lebih)</legend>
+        <div class="grid grid-cols-1 gap-3">
             @foreach (\App\Models\CommunicationProfile::DISABILITY_TYPES as $value => $label)
-                <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+                <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                     <input
                         type="checkbox"
                         name="disability_types[]"
                         value="{{ $value }}"
                         @checked(in_array($value, $selectedDisabilities, true))
-                        class="h-6 w-6 rounded border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                        class="h-6 w-6 rounded border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                     >
-                    <span class="text-lg font-medium text-gray-900">{{ $label }}</span>
+                    <span class="text-lg font-medium text-slate-900">{{ $label }}</span>
                 </label>
             @endforeach
         </div>
-        <x-input-error :messages="$errors->get('disability_types')" class="mt-2 text-base font-semibold" />
-        <x-input-error :messages="$errors->get('disability_types.*')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('disability_types')" class="mt-2" />
+        <x-input-error :messages="$errors->get('disability_types.*')" class="mt-2" />
     </fieldset>
 
-    <fieldset class="border-2 border-gray-800 rounded-lg p-4">
-        <legend class="px-2 text-lg font-bold text-gray-900">Cara Komunikasi (Pilih satu atau lebih)</legend>
-        <div class="mt-2 grid grid-cols-1 gap-3">
+    <fieldset class="border-2 border-slate-400 rounded-xl p-4 sm:p-5 space-y-3">
+        <legend class="px-2 text-lg font-semibold text-slate-900">Cara Komunikasi (Pilih satu atau lebih)</legend>
+        <div class="grid grid-cols-1 gap-3">
             @foreach (\App\Models\CommunicationProfile::PREFERRED_METHODS as $value => $label)
-                <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+                <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                     <input
                         type="checkbox"
                         name="preferred_methods[]"
                         value="{{ $value }}"
                         @checked(in_array($value, $selectedMethods, true))
-                        class="h-6 w-6 rounded border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                        class="h-6 w-6 rounded border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                     >
-                    <span class="text-lg font-medium text-gray-900">{{ $label }}</span>
+                    <span class="text-lg font-medium text-slate-900">{{ $label }}</span>
                 </label>
             @endforeach
         </div>
-        <x-input-error :messages="$errors->get('preferred_methods')" class="mt-2 text-base font-semibold" />
-        <x-input-error :messages="$errors->get('preferred_methods.*')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('preferred_methods')" class="mt-2" />
+        <x-input-error :messages="$errors->get('preferred_methods.*')" class="mt-2" />
     </fieldset>
 
-    <fieldset class="border-2 border-gray-800 rounded-lg p-4">
-        <legend class="px-2 text-lg font-bold text-gray-900">Perlu Juru Bahasa Isyarat?</legend>
-        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+    <fieldset class="border-2 border-slate-400 rounded-xl p-4 sm:p-5 space-y-3">
+        <legend class="px-2 text-lg font-semibold text-slate-900">Perlu Juru Bahasa Isyarat?</legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                 <input
                     type="radio"
                     name="needs_interpreter"
                     value="1"
                     @checked((string) $needsInterpreter === '1')
-                    class="h-6 w-6 border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                    class="h-6 w-6 border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                 >
-                <span class="text-lg font-medium text-gray-900">Ya, perlu juru bahasa</span>
+                <span class="text-lg font-medium text-slate-900">Ya, perlu juru bahasa</span>
             </label>
-            <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+            <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                 <input
                     type="radio"
                     name="needs_interpreter"
                     value="0"
                     @checked((string) $needsInterpreter === '0')
-                    class="h-6 w-6 border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                    class="h-6 w-6 border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                 >
-                <span class="text-lg font-medium text-gray-900">Tidak perlu</span>
+                <span class="text-lg font-medium text-slate-900">Tidak perlu</span>
             </label>
         </div>
-        <x-input-error :messages="$errors->get('needs_interpreter')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('needs_interpreter')" class="mt-2" />
     </fieldset>
 
-    <fieldset class="border-2 border-gray-800 rounded-lg p-4">
-        <legend class="px-2 text-lg font-bold text-gray-900">Perlu Pendamping Saat Layanan?</legend>
-        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+    <fieldset class="border-2 border-slate-400 rounded-xl p-4 sm:p-5 space-y-3">
+        <legend class="px-2 text-lg font-semibold text-slate-900">Perlu Pendamping Saat Layanan?</legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                 <input
                     type="radio"
                     name="needs_companion"
                     value="1"
                     @checked((string) $needsCompanion === '1')
-                    class="h-6 w-6 border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                    class="h-6 w-6 border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                 >
-                <span class="text-lg font-medium text-gray-900">Ya, perlu pendamping</span>
+                <span class="text-lg font-medium text-slate-900">Ya, perlu pendamping</span>
             </label>
-            <label class="flex items-center gap-3 min-h-[48px] p-3 border-2 border-gray-400 rounded-lg bg-white hover:bg-gray-50 cursor-pointer">
+            <label class="flex items-center gap-3 min-h-[52px] p-3.5 border-2 border-slate-300 rounded-lg bg-white hover:bg-slate-50 has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50/70 cursor-pointer transition-colors duration-150">
                 <input
                     type="radio"
                     name="needs_companion"
                     value="0"
                     @checked((string) $needsCompanion === '0')
-                    class="h-6 w-6 border-2 border-gray-800 text-gray-900 focus:ring-gray-900"
+                    class="h-6 w-6 border-2 border-slate-700 text-teal-700 focus:ring-teal-600 shrink-0"
                 >
-                <span class="text-lg font-medium text-gray-900">Tidak perlu</span>
+                <span class="text-lg font-medium text-slate-900">Tidak perlu</span>
             </label>
         </div>
-        <x-input-error :messages="$errors->get('needs_companion')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('needs_companion')" class="mt-2" />
     </fieldset>
 
     <div>
-        <x-input-label for="notes" value="Catatan Komunikasi (Opsional)" class="text-lg font-bold text-gray-900" />
+        <x-input-label for="notes" value="Catatan Komunikasi (Opsional)" class="font-semibold" />
         <textarea
             id="notes"
             name="notes"
             rows="4"
-            class="mt-2 block w-full text-lg py-3 px-4 border-2 border-gray-800 rounded-md shadow-sm text-gray-900 focus:border-gray-900 focus:ring-gray-900"
+            class="mt-2 block w-full min-h-[120px] text-lg px-4 py-3 border-2 border-slate-500 rounded-lg shadow-sm text-slate-900 bg-white placeholder:text-slate-500 focus:border-teal-700 focus:ring-2 focus:ring-teal-600"
             placeholder="Contoh: Pasien lebih nyaman membaca tulisan singkat."
         >{{ old('notes', $profile?->notes) }}</textarea>
-        <x-input-error :messages="$errors->get('notes')" class="mt-2 text-base font-semibold" />
+        <x-input-error :messages="$errors->get('notes')" class="mt-2" />
     </div>
 
     <div class="flex flex-col sm:flex-row gap-4 pt-2">
-        <x-primary-button class="justify-center min-h-[52px] px-6 py-3 text-base font-bold normal-case tracking-normal bg-gray-900 hover:bg-gray-800">
+        <x-primary-button class="min-h-[52px] px-6 py-3">
             {{ $submitLabel }}
         </x-primary-button>
-        <a href="{{ $cancelUrl }}"
-           class="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-white border-2 border-gray-900 text-gray-900 text-base font-bold rounded-md hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-400">
+        <a
+            href="{{ $cancelUrl }}"
+            class="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-white border-2 border-slate-700 text-slate-900 text-lg font-semibold rounded-lg hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition-colors duration-150"
+        >
             Batal
         </a>
     </div>
