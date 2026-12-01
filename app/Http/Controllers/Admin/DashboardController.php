@@ -17,6 +17,7 @@ class DashboardController extends Controller
             'hospitalCount' => Hospital::query()->count(),
             'petugasCount' => User::query()->where('role', 'petugas')->count(),
             'pendampingCount' => User::query()->where('role', 'pendamping')->count(),
+            'pasienCount' => User::query()->where('role', 'pasien')->count(),
             'visitCount' => Visit::query()->count(),
             'phraseCount' => PhraseTemplate::query()->count(),
         ]);

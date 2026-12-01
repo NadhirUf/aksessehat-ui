@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -36,6 +37,7 @@ class User extends Authenticatable
         return match ($this->role) {
             'admin' => 'admin.dashboard',
             'petugas' => 'petugas.dashboard',
+            'pasien' => 'pasien.dashboard',
             default => 'pendamping.dashboard',
         };
     }
@@ -48,5 +50,10 @@ class User extends Authenticatable
     public function patients(): BelongsToMany
     {
         return $this->belongsToMany(Patient::class, 'caregiver_links')->withTimestamps();
+    }
+
+    public function patientProfile(): HasOne
+    {
+        return $this->hasOne(Patient::class, 'user_id');
     }
 }

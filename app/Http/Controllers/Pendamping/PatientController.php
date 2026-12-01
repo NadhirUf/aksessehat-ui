@@ -63,7 +63,7 @@ class PatientController extends Controller
     {
         Gate::authorize('view', $patient);
 
-        $patient->load('communicationProfile');
+        $patient->load(['communicationProfile', 'account']);
 
         return view('pendamping.patients.show', compact('patient'));
     }

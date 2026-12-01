@@ -4,7 +4,11 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\HospitalController as AdminHospitalController;
 use App\Http\Controllers\Admin\PhraseTemplateController as AdminPhraseTemplateController;
 use App\Http\Controllers\Admin\StaffController as AdminStaffController;
+use App\Http\Controllers\Pasien\DashboardController as PasienDashboardController;
+use App\Http\Controllers\Pasien\MessageController as PasienMessageController;
+use App\Http\Controllers\Pasien\VisitController as PasienVisitController;
 use App\Http\Controllers\Pendamping\MessageController as PendampingMessageController;
+use App\Http\Controllers\Pendamping\PatientAccountController;
 use App\Http\Controllers\Pendamping\PatientController;
 use App\Http\Controllers\Pendamping\ServiceRequestController;
 use App\Http\Controllers\Pendamping\VisitController;
@@ -56,6 +60,10 @@ Route::middleware(['auth', 'role:pendamping'])->prefix('pendamping')->name('pend
 
     Route::resource('pasien', PatientController::class)
         ->parameters(['pasien' => 'patient']);
+    Route::post('pasien/{patient}/akun', [PatientAccountController::class, 'store'])
+        ->name('pasien.akun.store');
+    Route::patch('pasien/{patient}/akun/password', [PatientAccountController::class, 'updatePassword'])
+        ->name('pasien.akun.update-password');
 
     Route::resource('kunjungan', VisitController::class)
         ->except(['destroy'])
@@ -70,6 +78,13 @@ Route::middleware(['auth', 'role:pendamping'])->prefix('pendamping')->name('pend
 
     Route::post('kunjungan/{visit}/pesan', [PendampingMessageController::class, 'store'])
         ->name('kunjungan.pesan.store');
+});
+
+Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->name('pasien.')->group(function () {
+    Route::get('/dashboard', PasienDashboardController::class)->name('dashboard');
+    Route::get('/kunjungan', [PasienVisitController::class, 'index'])->name('kunjungan.index');
+    Route::get('/kunjungan/{visit}', [PasienVisitController::class, 'show'])->name('kunjungan.show');
+    Route::post('/kunjungan/{visit}/pesan', [PasienMessageController::class, 'store'])->name('kunjungan.pesan.store');
 });
 
 Route::middleware('auth')->group(function () {

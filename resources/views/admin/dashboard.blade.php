@@ -46,6 +46,15 @@
 
                 <div class="bg-white border-2 border-gray-900 rounded-lg p-6 shadow-sm">
                     <p class="text-base font-bold text-gray-700">
+                        Jumlah Pasien (Akun)
+                    </p>
+                    <p class="mt-2 text-4xl font-bold text-gray-900">
+                        {{ $pasienCount }}
+                    </p>
+                </div>
+
+                <div class="bg-white border-2 border-gray-900 rounded-lg p-6 shadow-sm sm:col-span-2">
+                    <p class="text-base font-bold text-gray-700">
                         Jumlah Kunjungan
                     </p>
                     <p class="mt-2 text-4xl font-bold text-gray-900">

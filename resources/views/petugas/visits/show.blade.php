@@ -200,9 +200,9 @@
                     <div class="space-y-3">
                         @foreach ($visit->messages as $message)
                             <div class="border-2 border-gray-800 rounded-lg p-4 bg-gray-50 space-y-1">
-                                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-gray-700">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-gray-900">
                                     <span>
-                                        {{ $message->user->name }} ({{ ucfirst($message->user->role) }})
+                                        {{ $message->senderLabelFor(Auth::user()) }}
                                     </span>
                                     <span>
                                         {{ $message->created_at->format('d-m-Y H:i') }}

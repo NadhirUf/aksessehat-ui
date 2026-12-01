@@ -26,6 +26,22 @@ class Message extends Model
         return $message;
     }
 
+    public function senderLabelFor(User $viewer): string
+    {
+        if ((int) $this->user_id === (int) $viewer->id) {
+            return 'Anda';
+        }
+
+        $roleLabel = match ($this->user->role) {
+            'pasien' => 'Pasien',
+            'pendamping' => 'Pendamping',
+            'petugas' => 'Petugas',
+            default => ucfirst($this->user->role),
+        };
+
+        return "{$roleLabel} — {$this->user->name}";
+    }
+
     public function visit(): BelongsTo
     {
         return $this->belongsTo(Visit::class);

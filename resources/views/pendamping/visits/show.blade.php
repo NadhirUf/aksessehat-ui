@@ -168,7 +168,7 @@
             <!-- Percakapan & Frasa Cepat -->
             <div class="bg-white border-2 border-gray-900 rounded-lg p-6 shadow-sm space-y-6">
                 <h2 class="text-xl font-bold text-gray-900">
-                    Percakapan dengan Petugas
+                    Percakapan Tertulis
                 </h2>
 
                 @if ($visit->messages->isEmpty())
@@ -178,17 +178,10 @@
                 @else
                     <div class="space-y-3">
                         @foreach ($visit->messages as $message)
-                            @php
-                                $senderLabel = match (true) {
-                                    $message->user_id === Auth::id() => 'Anda',
-                                    $message->user->role === 'petugas' => 'Petugas',
-                                    default => ucfirst($message->user->role),
-                                };
-                            @endphp
                             <div class="border-2 border-gray-800 rounded-lg p-4 bg-gray-50 space-y-1">
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-gray-900">
                                     <span>
-                                        {{ $senderLabel }} — {{ $message->user->name }}
+                                        {{ $message->senderLabelFor(Auth::user()) }}
                                     </span>
                                     <span>
                                         {{ $message->created_at->format('d-m-Y H:i') }}

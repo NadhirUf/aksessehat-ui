@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Policies\Pasien\VisitPolicy as PasienVisitPolicy;
 use App\Policies\Petugas\ServiceRequestPolicy as PetugasServiceRequestPolicy;
 use App\Policies\Petugas\VisitPolicy as PetugasVisitPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -28,5 +29,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('petugas.visit.message', [PetugasVisitPolicy::class, 'sendMessage']);
         Gate::define('petugas.service-request.access', [PetugasServiceRequestPolicy::class, 'access']);
         Gate::define('petugas.service-request.transition', [PetugasServiceRequestPolicy::class, 'transition']);
+
+        Gate::define('pasien.visit.viewAny', [PasienVisitPolicy::class, 'viewAny']);
+        Gate::define('pasien.visit.view', [PasienVisitPolicy::class, 'view']);
+        Gate::define('pasien.visit.message', [PasienVisitPolicy::class, 'sendMessage']);
     }
 }

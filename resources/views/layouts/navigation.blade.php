@@ -12,7 +12,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
+                    <x-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard', 'pasien.dashboard')">
                         Dashboard
                     </x-nav-link>
                     @if (Auth::user()->role === 'admin')
@@ -37,6 +37,14 @@
                         </x-nav-link>
                         <x-nav-link :href="route('pendamping.kunjungan.index')" :active="request()->routeIs('pendamping.kunjungan.*')">
                             Kunjungan Saya
+                        </x-nav-link>
+                    @endif
+                    @if (Auth::user()->role === 'pasien')
+                        <x-nav-link :href="route('pasien.kunjungan.index')" :active="request()->routeIs('pasien.kunjungan.*')">
+                            Kunjungan
+                        </x-nav-link>
+                        <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
+                            Profil
                         </x-nav-link>
                     @endif
                 </div>
@@ -91,7 +99,7 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
+            <x-responsive-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard', 'pasien.dashboard')">
                 Dashboard
             </x-responsive-nav-link>
             @if (Auth::user()->role === 'admin')
@@ -116,6 +124,14 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('pendamping.kunjungan.index')" :active="request()->routeIs('pendamping.kunjungan.*')">
                     Kunjungan Saya
+                </x-responsive-nav-link>
+            @endif
+            @if (Auth::user()->role === 'pasien')
+                <x-responsive-nav-link :href="route('pasien.kunjungan.index')" :active="request()->routeIs('pasien.kunjungan.*')">
+                    Kunjungan
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
+                    Profil
                 </x-responsive-nav-link>
             @endif
         </div>

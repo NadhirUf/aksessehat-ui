@@ -23,6 +23,7 @@ class UserSeeder extends Seeder
         $this->makeUser('Admin Contoh', 'admin@aksessehat.test', 'admin');
         $this->makeUser('Petugas Contoh', 'petugas@aksessehat.test', 'petugas', $firstHospital->id);
         $pendamping = $this->makeUser('Pendamping Contoh', 'pendamping@aksessehat.test', 'pendamping');
+        $pasienUser = $this->makeUser('Pasien Contoh', 'pasien@aksessehat.test', 'pasien');
 
         // Data demo fiktif untuk latihan tim
         $patient = Patient::firstWhere('name', 'Pasien Contoh');
@@ -30,6 +31,10 @@ class UserSeeder extends Seeder
         if (! $patient) {
             $patient = new Patient(['name' => 'Pasien Contoh', 'birth_date' => '1995-05-17']);
             $patient->created_by = $pendamping->id;
+            $patient->user_id = $pasienUser->id;
+            $patient->save();
+        } elseif ((int) $patient->user_id !== (int) $pasienUser->id) {
+            $patient->user_id = $pasienUser->id;
             $patient->save();
         }
 
