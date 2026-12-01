@@ -15,6 +15,11 @@
                     <x-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
                         Dashboard
                     </x-nav-link>
+                    @if (Auth::user()->role === 'petugas')
+                        <x-nav-link :href="route('petugas.kunjungan.index')" :active="request()->routeIs('petugas.kunjungan.*')">
+                            Kunjungan
+                        </x-nav-link>
+                    @endif
                     @if (Auth::user()->role === 'pendamping')
                         <x-nav-link :href="route('pendamping.pasien.index')" :active="request()->routeIs('pendamping.pasien.*')">
                             Pasien Saya
@@ -78,6 +83,11 @@
             <x-responsive-nav-link :href="route(Auth::user()->dashboardRoute())" :active="request()->routeIs('admin.dashboard', 'petugas.dashboard', 'pendamping.dashboard')">
                 Dashboard
             </x-responsive-nav-link>
+            @if (Auth::user()->role === 'petugas')
+                <x-responsive-nav-link :href="route('petugas.kunjungan.index')" :active="request()->routeIs('petugas.kunjungan.*')">
+                    Kunjungan
+                </x-responsive-nav-link>
+            @endif
             @if (Auth::user()->role === 'pendamping')
                 <x-responsive-nav-link :href="route('pendamping.pasien.index')" :active="request()->routeIs('pendamping.pasien.*')">
                     Pasien Saya

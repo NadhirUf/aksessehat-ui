@@ -4,17 +4,24 @@ namespace Database\Seeders;
 
 use App\Models\Hospital;
 use App\Models\Patient;
+use App\Models\ServiceRequest;
 use App\Models\User;
+use App\Models\Visit;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $sentosa = Hospital::where('name', 'RS Contoh Sentosa')->firstOrFail();
+        $firstHospital = Hospital::query()->orderBy('id')->firstOrFail();
+        $otherHospital = Hospital::query()
+            ->where('id', '!=', $firstHospital->id)
+            ->orderBy('id')
+            ->firstOrFail();
 
         $this->makeUser('Admin Contoh', 'admin@aksessehat.test', 'admin');
-        $this->makeUser('Petugas Contoh', 'petugas@aksessehat.test', 'petugas', $sentosa->id);
+        $this->makeUser('Petugas Contoh', 'petugas@aksessehat.test', 'petugas', $firstHospital->id);
         $pendamping = $this->makeUser('Pendamping Contoh', 'pendamping@aksessehat.test', 'pendamping');
 
         // Data demo fiktif untuk latihan tim
@@ -36,14 +43,32 @@ class UserSeeder extends Seeder
             'notes' => 'Data contoh fiktif.',
         ]);
 
-        $visit = $patient->visits()->firstOrCreate(
-            ['hospital_id' => $sentosa->id, 'department' => 'Poli Umum'],
-            ['scheduled_at' => now()->addDays(3), 'status' => 'terjadwal']
+        // 2 kunjungan contoh di RS pertama (besok dan lusa)
+        $visitTomorrow = $this->seedVisit(
+            $patient,
+            $firstHospital,
+            'Poli Umum',
+            now()->addDay()->setTime(9, 0),
+            'Kunjungan contoh besok.'
         );
+        $this->seedInterpreterRequest($visitTomorrow);
 
-        $visit->serviceRequests()->firstOrCreate(
-            ['type' => 'juru_bahasa_isyarat'],
-            ['status' => 'diminta']
+        $visitDayAfter = $this->seedVisit(
+            $patient,
+            $firstHospital,
+            'Poli THT',
+            now()->addDays(2)->setTime(10, 0),
+            'Kunjungan contoh lusa.'
+        );
+        $this->seedInterpreterRequest($visitDayAfter);
+
+        // 1 kunjungan contoh di RS lain untuk menguji pembatasan akses petugas
+        $this->seedVisit(
+            $patient,
+            $otherHospital,
+            'Poli Mata',
+            now()->addDays(3)->setTime(11, 0),
+            'Kunjungan contoh di RS lain.'
         );
     }
 
@@ -60,5 +85,57 @@ class UserSeeder extends Seeder
         ])->save();
 
         return $user;
+    }
+
+    private function seedVisit(
+        Patient $patient,
+        Hospital $hospital,
+        string $department,
+        Carbon $scheduledAt,
+        string $notes
+    ): Visit {
+        $visit = Visit::query()
+            ->where('patient_id', $patient->id)
+            ->where('hospital_id', $hospital->id)
+            ->where('department', $department)
+            ->first();
+
+        if (! $visit) {
+            $visit = new Visit;
+            $visit->forceFill([
+                'patient_id' => $patient->id,
+                'hospital_id' => $hospital->id,
+                'department' => $department,
+                'scheduled_at' => $scheduledAt,
+                'status' => Visit::STATUS_TERJADWAL,
+                'notes' => $notes,
+            ])->save();
+
+            return $visit;
+        }
+
+        $visit->forceFill([
+            'scheduled_at' => $scheduledAt,
+            'notes' => $notes,
+        ])->save();
+
+        return $visit;
+    }
+
+    private function seedInterpreterRequest(Visit $visit): void
+    {
+        $existing = $visit->serviceRequests()
+            ->where('type', 'juru_bahasa_isyarat')
+            ->first();
+
+        if (! $existing) {
+            $request = new ServiceRequest;
+            $request->forceFill([
+                'visit_id' => $visit->id,
+                'type' => 'juru_bahasa_isyarat',
+                'status' => ServiceRequest::STATUS_DIMINTA,
+                'notes' => 'Permintaan layanan contoh.',
+            ])->save();
+        }
     }
 }
